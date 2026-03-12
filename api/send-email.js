@@ -34,7 +34,7 @@ export default async function handler(req, res) {
       to: process.env.EMAIL_USER,
       replyTo: email,
       subject: `Pesan dari ${name}`,
-      text: message,
+      text: `Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`,
     };
 
     await transporter.sendMail(mailOptions);
